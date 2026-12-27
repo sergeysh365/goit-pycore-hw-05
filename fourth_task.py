@@ -1,29 +1,30 @@
+
+def input_error(func): # декоратор input_error з обробкою помилок
+    def inner(*args, **kwargs):
+        try:
+            return func(*args, **kwargs)
+        except ValueError:
+            return "Give me name and phone please."
+        except IndexError:
+            return "Enter contact name please."
+        except KeyError:
+            return "Contact not found."
+        
+
+    return inner
+
 def parse_input(user_input): # Функція розбирає введений користувачем рядок на команду та її аргументи.
     cmd, *args = user_input.split()
     cmd = cmd.lower()
     return cmd, *args
 
-def input_error(func): # декоратор input_error з обробкою помилки ValueError
-    def inner(*args, **kwargs):
-        try:
-            return func(*args, **kwargs)
-        except ValueError:
-            return "Not valid format of name or phone."
-        except IndexError:
-            return "Give me the name or phone please."
-        except KeyError:
-            return "Name or phone not found"
-        
-
-    return inner
-
-@input_error # декоратор для обробки помилки
+@input_error # декоратор для обробки помилок
 def add_contact(args, contacts):
     name, phone = args
     contacts[name] = phone # За ім'ям додаємо номер телефону 
     return "Contact added."
 
-@input_error # декоратор для обробки помилки
+@input_error # декоратор для обробки помилок
 def change_contact(args, contacts):
     name, new_phone = args
     if name in contacts: # Перевіряємо, чи є ключ name у словнику
@@ -32,7 +33,7 @@ def change_contact(args, contacts):
     else:
         return "Contact not found"
 
-@input_error # декоратор для обробки помилки
+@input_error # декоратор для обробки помилок
 def show_phone(args, contacts):
     name = args[0]
     if name in contacts: # Перевіряємо, чи є ключ name у словнику
@@ -40,9 +41,12 @@ def show_phone(args, contacts):
     else:
         return "Contact not found"
 
-@input_error # декоратор для обробки помилки
+@input_error # декоратор для обробки помилок
 def show_all(contacts):
-    return contacts # Повертаємо всі збережені контакти
+    if not contacts: 
+        return "No contacts saved."
+    else:
+        return contacts # Повертаємо всі збережені контакти
    
 def main():
     contacts = {}
