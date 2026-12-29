@@ -10,7 +10,7 @@ def generate_numbers(text: str):
 
 # Функція для підсумовування чисел.
 def sum_profit(text: str, func: Callable):
-    return sum(generate_numbers(text)) # Викликаємо переданий генератор і одразу підсумовуємо його елементи
+    return sum(func(text)) # Викликаємо переданий генератор і одразу підсумовуємо його елементи
 
 
 # Текст для перевірки містить різні крайові випадки:

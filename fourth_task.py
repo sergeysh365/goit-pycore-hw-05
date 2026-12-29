@@ -9,11 +9,11 @@ def input_error(func): # декоратор input_error з обробкою по
             return "Enter contact name please."
         except KeyError:
             return "Contact not found."
-        
-
     return inner
 
 def parse_input(user_input): # Функція розбирає введений користувачем рядок на команду та її аргументи.
+    if not user_input.strip(): # Перевірка на порожній рядок
+        return "", []
     cmd, *args = user_input.split()
     cmd = cmd.lower()
     return cmd, *args
@@ -27,24 +27,20 @@ def add_contact(args, contacts):
 @input_error # декоратор для обробки помилок
 def change_contact(args, contacts):
     name, new_phone = args
-    if name in contacts: # Перевіряємо, чи є ключ name у словнику
-        contacts[name] = new_phone # Присвоєння нового телефону
-        return "Contact updated."
-    else:
-        return "Contact not found"
+    if name not in contacts: # Перевіряємо, чи є ключ name у словнику
+        raise KeyError
+    contacts[name] = new_phone # Присвоєння нового телефону
+    return "Contact updated."
 
 @input_error # декоратор для обробки помилок
 def show_phone(args, contacts):
     name = args[0]
-    if name in contacts: # Перевіряємо, чи є ключ name у словнику
-        return contacts[name] # За ім'ям повертаємо номер телефону
-    else:
-        return "Contact not found"
+    return contacts[name] # За ім'ям повертаємо номер телефону
 
 @input_error # декоратор для обробки помилок
 def show_all(contacts):
     if not contacts: 
-        return "No contacts saved."
+        return "No contacts saved yet."
     else:
         return contacts # Повертаємо всі збережені контакти
    
